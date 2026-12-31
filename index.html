@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>HCE — Human GM Chess</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand"><span class="logo">♞</span> HCE <em>Human GM Engine</em></div>
+    <div class="status" id="status">memuat engine…</div>
+  </header>
+
+  <main class="layout">
+    <section class="boardcol">
+      <div class="evalwrap">
+        <div class="evalbar"><div class="evalfill" id="evalfill"></div></div>
+        <div class="evalnum" id="evalnum">0.0</div>
+      </div>
+
+      <div class="boardouter">
+        <div id="board" class="board" aria-label="papan catur"></div>
+        <div id="promo" class="promo hidden"></div>
+        <div id="banner" class="banner hidden"></div>
+      </div>
+
+      <div class="underboard">
+        <span id="turnDot" class="turnDot"></span>
+        <span id="turnText">putih jalan</span>
+        <span class="spacer"></span>
+        <span id="engineTag" class="tag">engine: idle</span>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="card">
+        <div class="cardtitle">Kontrol</div>
+        <div class="btnrow">
+          <button id="newWhite" class="primary">Main Putih</button>
+          <button id="newBlack">Main Hitam</button>
+        </div>
+        <div class="btnrow">
+          <button id="flip">Balik Papan</button>
+          <button id="undo">Undo</button>
+        </div>
+        <div class="btnrow">
+          <button id="copyFen">Copy FEN</button>
+          <button id="copyPgn">Copy PGN</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="cardtitle">Kekuatan &amp; gaya</div>
+        <label>Depth <input id="depth" type="range" min="10" max="24" step="1" value="18"><output id="depthOut">18</output></label>
+        <label>MultiPV <input id="multipv" type="range" min="2" max="8" step="1" value="5"><output id="multipvOut">5</output></label>
+        <label>Slip % <input id="slip" type="range" min="0" max="5" step="0.1" value="1.2"><output id="slipOut">1.2</output></label>
+        <label>Speed <input id="speed" type="range" min="0.25" max="2" step="0.05" value="1"><output id="speedOut">1.0</output></label>
+        <label class="check"><input id="book" type="checkbox" checked> Pakai opening book (34 garis)</label>
+      </div>
+
+      <div class="card">
+        <div class="cardtitle">Kandidat engine</div>
+        <div id="cands" class="cands"><span class="muted">belum ada</span></div>
+      </div>
+
+      <div class="card grow">
+        <div class="cardtitle">Riwayat langkah</div>
+        <div id="movelist" class="movelist"></div>
+      </div>
+
+      <div class="card">
+        <div class="cardtitle">Statistik permainan</div>
+        <div class="stats">
+          <span>Langkah</span><b id="stMoves">0</b>
+          <span>ACPL</span><b id="stAcpl">0</b>
+          <span>Slip</span><b id="stSlips">0</b>
+          <span>Book</span><b id="stBook">0</b>
+        </div>
+      </div>
+    </aside>
+  </main>
+</div>
+
+<script src="core.js"></script>
+<script src="humanizer.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
